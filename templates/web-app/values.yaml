@@ -1,0 +1,5 @@
+image:
+  repository: nginx
+  tag: "stable-alpine"
+containerPort: 80
+running: true

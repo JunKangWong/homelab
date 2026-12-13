@@ -1,0 +1,4 @@
+apiVersion: v2
+name: web-app
+description: A single-container web application for Cyclops
+version: 0.1.0

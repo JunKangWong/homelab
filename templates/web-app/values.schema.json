@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "order": ["image", "containerPort", "running"],
+  "required": ["image", "containerPort", "running"],
+  "properties": {
+    "image": {
+      "type": "object",
+      "title": "Container image",
+      "order": ["repository", "tag"],
+      "required": ["repository", "tag"],
+      "properties": {
+        "repository": { "type": "string", "title": "Repository", "minLength": 1 },
+        "tag": { "type": "string", "title": "Tag", "minLength": 1 }
+      }
+    },
+    "containerPort": {
+      "type": "integer",
+      "title": "Container port",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "running": {
+      "type": "boolean",
+      "title": "Running",
+      "description": "Run one replica when enabled or zero when stopped."
+    }
+  }
+}
