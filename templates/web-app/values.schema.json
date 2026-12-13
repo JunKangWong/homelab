@@ -24,6 +24,22 @@
       "type": "boolean",
       "title": "Running",
       "description": "Run one replica when enabled or zero when stopped."
+    },
+    "ingress": {
+      "type": "object",
+      "title": "Ingress",
+      "order": ["enabled", "host"],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enable Ingress"
+        },
+        "host": {
+          "type": "string",
+          "title": "Hostname",
+          "description": "Hostname used to access the application."
+        }
+      }
     }
   }
 }

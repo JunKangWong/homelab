@@ -3,3 +3,6 @@ image:
   tag: "stable-alpine"
 containerPort: 80
 running: true
+ingress:
+  enabled: false
+  host: ""
