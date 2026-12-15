@@ -58,7 +58,34 @@
         }
       },
       "order": ["config", "media"]
+    },
+    "service": {
+      "type": "object",
+      "title": "Networking",
+      "properties": {
+        "type": {
+          "type": "string",
+          "title": "Service Type",
+          "description": "Controls how Jellyfin is exposed.",
+          "enum": ["ClusterIP", "NodePort", "LoadBalancer"]
+        },
+        "port": {
+          "type": "integer",
+          "title": "Service Port",
+          "description": "Port exposed by the Kubernetes Service.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "nodePort": {
+          "type": "integer",
+          "title": "Node Port",
+          "description": "Fixed external port when using NodePort.",
+          "minimum": 30000,
+          "maximum": 32767
+        }
+      },
+      "order": ["type", "port", "nodePort"]
     }
   },
-  "order": ["replicaCount", "image", "persistence"]
+  "order": ["replicaCount", "image", "persistence", "service"]
 }
