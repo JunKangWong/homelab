@@ -20,7 +20,45 @@
         }
       },
       "order": ["tag"]
+    },
+    "persistence": {
+      "type": "object",
+      "title": "Storage",
+      "properties": {
+        "config": {
+          "type": "object",
+          "title": "Configuration Storage",
+          "properties": {
+            "size": {
+              "type": "string",
+              "title": "Storage Size"
+            },
+            "storageClass": {
+              "type": "string",
+              "title": "Storage Class"
+            }
+          },
+          "order": ["size", "storageClass"]
+        },
+        "media": {
+          "type": "object",
+          "title": "Media Storage",
+          "properties": {
+            "type": {
+              "type": "string",
+              "title": "Storage Type",
+              "enum": ["pvc", "hostPath"]
+            },
+            "hostPath": {
+              "type": "string",
+              "title": "Host Directory"
+            }
+          },
+          "order": ["type", "hostPath"]
+        }
+      },
+      "order": ["config", "media"]
     }
   },
-  "order": ["replicaCount", "image"]
+  "order": ["replicaCount", "image", "persistence"]
 }
