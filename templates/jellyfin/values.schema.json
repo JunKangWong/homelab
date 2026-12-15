@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "replicaCount": {
+      "type": "integer",
+      "title": "Replicas",
+      "description": "Set to 0 to stop Jellyfin or 1 to run it.",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "image": {
+      "type": "object",
+      "title": "Container Image",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "title": "Version",
+          "description": "Leave empty to use the chart's app version."
+        }
+      },
+      "order": ["tag"]
+    }
+  },
+  "order": ["replicaCount", "image"]
+}
