@@ -1,0 +1,6 @@
+apiVersion: v2
+name: radarr
+description: Radarr for a single-node K3s homelab
+type: application
+version: 0.1.0
+appVersion: "7.0.3.10918"

@@ -1,0 +1,7 @@
+image: lscr.io/linuxserver/radarr:7.0.3.10918-ls331
+storageClassName: local-path
+configSize: 5Gi
+dataHostPath: /srv/jellyfin
+puid: 1000
+pgid: 1000
+timezone: Asia/Kuala_Lumpur

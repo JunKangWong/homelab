@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Radarr",
+  "type": "object",
+  "order": ["image", "dataHostPath", "puid", "pgid", "timezone", "storageClassName", "configSize"],
+  "required": ["image", "dataHostPath", "puid", "pgid", "timezone", "storageClassName", "configSize"],
+  "properties": {
+    "image": {
+      "title": "Container image",
+      "type": "string",
+      "minLength": 1
+    },
+    "dataHostPath": {
+      "title": "Data directory on the K3s node",
+      "description": "Radarr mounts this directory at /data. Use the parent of the Jellyfin media directory so a download client can share the same mount.",
+      "type": "string",
+      "pattern": "^/.+"
+    },
+    "puid": {
+      "title": "Media user ID",
+      "description": "The host user ID with write access to the movie directory.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "pgid": {
+      "title": "Media group ID",
+      "description": "The host group ID for the media directory.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string",
+      "minLength": 1
+    },
+    "storageClassName": {
+      "title": "Config storage class",
+      "type": "string",
+      "minLength": 1
+    },
+    "configSize": {
+      "title": "Config volume size",
+      "description": "Space for the Radarr database, settings, metadata, and backups.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
