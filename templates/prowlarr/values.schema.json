@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Prowlarr",
+  "type": "object",
+  "order": ["image", "timezone", "storageClassName", "configSize", "tailscaleIngress"],
+  "required": ["image", "timezone", "storageClassName", "configSize", "tailscaleIngress"],
+  "properties": {
+    "image": {
+      "title": "Container image",
+      "type": "string",
+      "minLength": 1
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string",
+      "minLength": 1
+    },
+    "storageClassName": {
+      "title": "Config storage class",
+      "type": "string",
+      "minLength": 1
+    },
+    "configSize": {
+      "title": "Config volume size",
+      "description": "Space for the Prowlarr database, settings, and backups.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tailscaleIngress": {
+      "title": "Tailscale HTTPS",
+      "description": "Serve the Prowlarr web UI on your tailnet using the Tailscale operator. The module name becomes the hostname.",
+      "type": "boolean"
+    }
+  }
+}
