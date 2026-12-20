@@ -1,0 +1,9 @@
+image: lscr.io/linuxserver/sabnzbd:5.2.0-ls288
+storageClassName: local-path
+configSize: 2Gi
+dataHostPath: /srv/jellyfin
+puid: 1000
+pgid: 1000
+timezone: Asia/Kuala_Lumpur
+tailscaleIngress: true
+tailnetDomain: cassowary-draco.ts.net

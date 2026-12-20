@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "SABnzbd",
+  "type": "object",
+  "order": ["image", "dataHostPath", "puid", "pgid", "timezone", "storageClassName", "configSize", "tailscaleIngress", "tailnetDomain"],
+  "required": ["image", "dataHostPath", "puid", "pgid", "timezone", "storageClassName", "configSize", "tailscaleIngress", "tailnetDomain"],
+  "properties": {
+    "image": {
+      "title": "Container image",
+      "type": "string",
+      "minLength": 1
+    },
+    "dataHostPath": {
+      "title": "Data directory on the K3s node",
+      "description": "Use the same host path as Radarr. SABnzbd mounts it at /data and writes to the downloads subdirectory.",
+      "type": "string",
+      "pattern": "^/.+"
+    },
+    "puid": {
+      "title": "Media user ID",
+      "description": "Use the same user ID as Radarr so both apps can access downloads.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "pgid": {
+      "title": "Media group ID",
+      "type": "integer",
+      "minimum": 1
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string",
+      "minLength": 1
+    },
+    "storageClassName": {
+      "title": "Config storage class",
+      "type": "string",
+      "minLength": 1
+    },
+    "configSize": {
+      "title": "Config volume size",
+      "description": "Space for SABnzbd settings, history, and queue data.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tailscaleIngress": {
+      "title": "Tailscale HTTPS",
+      "description": "Serve the SABnzbd web UI on your tailnet. The module name becomes the hostname.",
+      "type": "boolean"
+    },
+    "tailnetDomain": {
+      "title": "Tailnet DNS suffix",
+      "description": "Used to allow the Tailscale hostname in SABnzbd during first-time setup.",
+      "type": "string",
+      "pattern": "^([a-z0-9]|[a-z0-9][a-z0-9-]{0,61}[a-z0-9])\\.ts\\.net$"
+    }
+  }
+}

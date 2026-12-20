@@ -1,0 +1,87 @@
+{{- $allowedHosts := list .Release.Name (printf "%s.%s.svc" .Release.Name .Release.Namespace) -}}
+{{- if .Values.tailscaleIngress -}}
+{{- $allowedHosts = append $allowedHosts (printf "%s.%s" .Release.Name .Values.tailnetDomain) -}}
+{{- end -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: sabnzbd
+      app.kubernetes.io/instance: {{ .Release.Name | quote }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: sabnzbd
+        app.kubernetes.io/instance: {{ .Release.Name | quote }}
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+        - name: prepare-storage
+          image: {{ .Values.image | quote }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              for directory in /data/downloads /data/downloads/incomplete /data/downloads/complete; do
+                if [ ! -d "$directory" ]; then
+                  install -d -m 0755 -o "$PUID" -g "$PGID" "$directory"
+                fi
+              done
+
+              if [ ! -e /config/sabnzbd.ini ]; then
+                config_seed=$(mktemp /config/sabnzbd.ini.XXXXXX)
+                trap 'rm -f "$config_seed"' EXIT
+                printf '%s\n' '[misc]' \
+                  'download_dir = /data/downloads/incomplete' \
+                  'complete_dir = /data/downloads/complete' \
+                  "host_whitelist = $SAB_HOST_WHITELIST" > "$config_seed"
+                chown "$PUID:$PGID" "$config_seed"
+                mv "$config_seed" /config/sabnzbd.ini
+              fi
+          env:
+            - name: PUID
+              value: {{ .Values.puid | quote }}
+            - name: PGID
+              value: {{ .Values.pgid | quote }}
+            - name: SAB_HOST_WHITELIST
+              value: {{ join ", " $allowedHosts | quote }}
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: data
+              mountPath: /data
+      containers:
+        - name: sabnzbd
+          image: {{ .Values.image | quote }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: PUID
+              value: {{ .Values.puid | quote }}
+            - name: PGID
+              value: {{ .Values.pgid | quote }}
+            - name: TZ
+              value: {{ .Values.timezone | quote }}
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-config
+        - name: data
+          hostPath:
+            path: {{ .Values.dataHostPath | quote }}
+            type: Directory
