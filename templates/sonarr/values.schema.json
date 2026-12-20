@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Sonarr",
+  "type": "object",
+  "order": ["image", "dataHostPath", "puid", "pgid", "timezone", "storageClassName", "configSize", "tailscaleIngress"],
+  "required": ["image", "dataHostPath", "puid", "pgid", "timezone", "storageClassName", "configSize", "tailscaleIngress"],
+  "properties": {
+    "image": {
+      "title": "Container image",
+      "type": "string",
+      "minLength": 1
+    },
+    "dataHostPath": {
+      "title": "Data directory on the K3s node",
+      "description": "Use the same host path as SABnzbd. Sonarr mounts it at /data and creates the series root at /data/media/tv.",
+      "type": "string",
+      "pattern": "^/.+"
+    },
+    "puid": {
+      "title": "Media user ID",
+      "description": "Use the same user ID as SABnzbd so Sonarr can import completed downloads.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "pgid": {
+      "title": "Media group ID",
+      "type": "integer",
+      "minimum": 1
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string",
+      "minLength": 1
+    },
+    "storageClassName": {
+      "title": "Config storage class",
+      "type": "string",
+      "minLength": 1
+    },
+    "configSize": {
+      "title": "Config volume size",
+      "description": "Space for the Sonarr database, settings, metadata, and backups.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tailscaleIngress": {
+      "title": "Tailscale HTTPS",
+      "description": "Serve the Sonarr web UI on your tailnet. The module name becomes the hostname.",
+      "type": "boolean"
+    }
+  }
+}

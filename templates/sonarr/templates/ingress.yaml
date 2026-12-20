@@ -1,0 +1,16 @@
+{{- if .Values.tailscaleIngress }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - {{ .Release.Name | quote }}
+  defaultBackend:
+    service:
+      name: {{ .Release.Name }}
+      port:
+        number: 8989
+{{- end }}
